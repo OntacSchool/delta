@@ -1,0 +1,58 @@
+[
+  {
+    "name": "legal_or_contract_to_opus",
+    "when": { "flags": ["legal"] },
+    "then": { "tier": "opus", "human_review": true },
+    "priority": 10,
+    "enabled": true
+  },
+  {
+    "name": "money_or_contract_to_opus",
+    "when": { "flags": ["money_or_contract"] },
+    "then": { "tier": "opus", "human_review": true },
+    "priority": 10,
+    "enabled": true
+  },
+  {
+    "name": "public_sector_final_to_opus",
+    "when": { "flags": ["public_sector"] },
+    "then": { "tier": "opus", "human_review": true },
+    "priority": 15,
+    "enabled": true
+  },
+  {
+    "name": "pii_mask_required",
+    "when": { "flags": ["contains_pii"] },
+    "then": { "mask": true },
+    "priority": 20,
+    "enabled": true
+  },
+  {
+    "name": "non_urgent_batch",
+    "when": { "keywords": [] },
+    "then": { "batch": true },
+    "priority": 80,
+    "enabled": false
+  },
+  {
+    "name": "repeated_template_cache",
+    "when": { "flags": ["repeated_template"] },
+    "then": { "cache": true },
+    "priority": 80,
+    "enabled": true
+  },
+  {
+    "name": "external_customer_review",
+    "when": { "flags": ["external_customer"] },
+    "then": { "human_review": true },
+    "priority": 30,
+    "enabled": true
+  },
+  {
+    "name": "governance_category_to_opus",
+    "when": { "category": "governance" },
+    "then": { "tier": "opus", "human_review": true },
+    "priority": 25,
+    "enabled": true
+  }
+]

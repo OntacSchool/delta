@@ -1,0 +1,283 @@
+{
+  "proposal_analysis": [
+    {
+      "name": "document_chunking",
+      "tier": "cheap",
+      "est_input_tokens": 0,
+      "est_output_tokens": 200,
+      "scale_with_input": true,
+      "cacheable": false,
+      "batchable": true,
+      "reason": "긴 RFP를 청크 단위로 분할하는 작업 - cheap 티어 충분"
+    },
+    {
+      "name": "requirement_extraction",
+      "tier": "sonnet",
+      "est_input_tokens": 6000,
+      "est_output_tokens": 1200,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "구조화된 요구사항 추출 - Sonnet 권장"
+    },
+    {
+      "name": "evaluation_criteria",
+      "tier": "sonnet",
+      "est_input_tokens": 3000,
+      "est_output_tokens": 800,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "평가기준 해석"
+    },
+    {
+      "name": "winning_strategy",
+      "tier": "opus",
+      "est_input_tokens": 4000,
+      "est_output_tokens": 1500,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "수주 전략 도출 - 판단 비중 높음 → Opus"
+    },
+    {
+      "name": "budget_risk_review",
+      "tier": "opus",
+      "est_input_tokens": 2000,
+      "est_output_tokens": 800,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "사업비·리스크 검토 - Opus 권장"
+    },
+    {
+      "name": "final_writing",
+      "tier": "sonnet",
+      "est_input_tokens": 4000,
+      "est_output_tokens": 2000,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "최종 문서화 - Sonnet"
+    }
+  ],
+  "education": [
+    {
+      "name": "text_extraction",
+      "tier": "cheap",
+      "est_input_tokens": 0,
+      "est_output_tokens": 400,
+      "scale_with_input": true,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "교과서 PDF 텍스트 추출"
+    },
+    {
+      "name": "learning_goal_structuring",
+      "tier": "sonnet",
+      "est_input_tokens": 1500,
+      "est_output_tokens": 600,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "학습 목표 구조화"
+    },
+    {
+      "name": "quiz_generation",
+      "tier": "sonnet",
+      "est_input_tokens": 2000,
+      "est_output_tokens": 1200,
+      "cacheable": true,
+      "batchable": false,
+      "reason": "퀴즈 생성"
+    },
+    {
+      "name": "difficulty_calibration",
+      "tier": "sonnet",
+      "est_input_tokens": 1200,
+      "est_output_tokens": 400,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "난이도 조절"
+    },
+    {
+      "name": "sensitive_topic_review",
+      "tier": "opus",
+      "est_input_tokens": 1500,
+      "est_output_tokens": 400,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "민감 주제 검토 - 학생 안전 영향 → Opus"
+    },
+    {
+      "name": "teacher_notes",
+      "tier": "sonnet",
+      "est_input_tokens": 1000,
+      "est_output_tokens": 600,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "교사용 설명"
+    }
+  ],
+  "project_control": [
+    {
+      "name": "meeting_summary",
+      "tier": "sonnet",
+      "est_input_tokens": 2500,
+      "est_output_tokens": 600,
+      "scale_with_input": true,
+      "cacheable": false,
+      "batchable": true,
+      "reason": "회의록 요약"
+    },
+    {
+      "name": "action_item_extraction",
+      "tier": "sonnet",
+      "est_input_tokens": 1500,
+      "est_output_tokens": 500,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "Action item 추출"
+    },
+    {
+      "name": "schedule_risk_judgement",
+      "tier": "opus",
+      "est_input_tokens": 2000,
+      "est_output_tokens": 600,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "일정 지연 가능성 판단 - 판단 비중 높음"
+    },
+    {
+      "name": "assignee_task_grouping",
+      "tier": "sonnet",
+      "est_input_tokens": 1200,
+      "est_output_tokens": 500,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "담당자별 task 정리"
+    },
+    {
+      "name": "report_writing",
+      "tier": "sonnet",
+      "est_input_tokens": 2000,
+      "est_output_tokens": 1000,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "리포트 작성"
+    }
+  ],
+  "summarization": [
+    {
+      "name": "summarize",
+      "tier": "sonnet",
+      "est_input_tokens": 3000,
+      "est_output_tokens": 600,
+      "scale_with_input": true,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "표준 요약"
+    }
+  ],
+  "extraction": [
+    {
+      "name": "extract_fields",
+      "tier": "sonnet",
+      "est_input_tokens": 2000,
+      "est_output_tokens": 500,
+      "scale_with_input": true,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "필드 추출"
+    }
+  ],
+  "transformation": [
+    {
+      "name": "transform",
+      "tier": "cheap",
+      "est_input_tokens": 1500,
+      "est_output_tokens": 1500,
+      "scale_with_input": true,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "번역·포맷 변환은 cheap 가능"
+    }
+  ],
+  "generation": [
+    {
+      "name": "draft",
+      "tier": "sonnet",
+      "est_input_tokens": 800,
+      "est_output_tokens": 1200,
+      "cacheable": true,
+      "batchable": false,
+      "reason": "콘텐츠 초안"
+    }
+  ],
+  "reasoning": [
+    {
+      "name": "analyze_inputs",
+      "tier": "sonnet",
+      "est_input_tokens": 2000,
+      "est_output_tokens": 600,
+      "cacheable": false,
+      "batchable": true,
+      "reason": "분석"
+    },
+    {
+      "name": "judgement",
+      "tier": "opus",
+      "est_input_tokens": 1500,
+      "est_output_tokens": 800,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "최종 판단"
+    }
+  ],
+  "coding": [
+    {
+      "name": "scaffold_or_review",
+      "tier": "sonnet",
+      "est_input_tokens": 1500,
+      "est_output_tokens": 1500,
+      "scale_with_input": true,
+      "cacheable": true,
+      "batchable": false,
+      "reason": "코드 작성/리뷰"
+    }
+  ],
+  "architecture": [
+    {
+      "name": "constraint_summary",
+      "tier": "sonnet",
+      "est_input_tokens": 2000,
+      "est_output_tokens": 600,
+      "cacheable": true,
+      "batchable": true,
+      "reason": "제약 정리"
+    },
+    {
+      "name": "design_proposal",
+      "tier": "opus",
+      "est_input_tokens": 2500,
+      "est_output_tokens": 2000,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "아키텍처 설계 - 판단 비중 높음"
+    }
+  ],
+  "governance": [
+    {
+      "name": "policy_review",
+      "tier": "opus",
+      "est_input_tokens": 2500,
+      "est_output_tokens": 1000,
+      "cacheable": false,
+      "batchable": false,
+      "reason": "법무·보안·감사 검토"
+    },
+    {
+      "name": "summary_for_stakeholders",
+      "tier": "sonnet",
+      "est_input_tokens": 1500,
+      "est_output_tokens": 600,
+      "cacheable": false,
+      "batchable": true,
+      "reason": "이해관계자 요약"
+    }
+  ]
+}

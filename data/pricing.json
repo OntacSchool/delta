@@ -1,0 +1,50 @@
+[
+  {
+    "model_id": "claude-haiku-4-5",
+    "tier": "cheap",
+    "input_per_mtok": 0.80,
+    "output_per_mtok": 4.00,
+    "cache_read_per_mtok": 0.08,
+    "batch_discount": 0.5
+  },
+  {
+    "model_id": "claude-sonnet-4-6",
+    "tier": "sonnet",
+    "input_per_mtok": 3.00,
+    "output_per_mtok": 15.00,
+    "cache_read_per_mtok": 0.30,
+    "batch_discount": 0.5
+  },
+  {
+    "model_id": "claude-opus-4-7",
+    "tier": "opus",
+    "input_per_mtok": 5.00,
+    "output_per_mtok": 25.00,
+    "cache_read_per_mtok": 0.50,
+    "batch_discount": 0.5
+  },
+  {
+    "model_id": "gpt-4o-mini",
+    "tier": "cheap",
+    "input_per_mtok": 0.15,
+    "output_per_mtok": 0.60,
+    "cache_read_per_mtok": 0.075,
+    "batch_discount": 0.5
+  },
+  {
+    "model_id": "gpt-4o",
+    "tier": "sonnet",
+    "input_per_mtok": 2.50,
+    "output_per_mtok": 10.00,
+    "cache_read_per_mtok": 1.25,
+    "batch_discount": 0.5
+  },
+  {
+    "model_id": "o1",
+    "tier": "opus",
+    "input_per_mtok": 15.00,
+    "output_per_mtok": 60.00,
+    "cache_read_per_mtok": 7.50,
+    "batch_discount": 0.5
+  }
+]
