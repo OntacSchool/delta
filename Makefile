@@ -1,4 +1,4 @@
-.PHONY: install dev backend frontend test seed clean lint fmt
+.PHONY: install dev backend frontend viewer dev-viewer test seed clean lint fmt
 
 PY ?= python3
 PIP ?= $(PY) -m pip
@@ -15,10 +15,19 @@ backend:
 frontend:
 	$(PY) -m streamlit run frontend/streamlit_app.py --server.port 8501
 
+viewer:
+	cd viewer && npm run dev
+
 dev:
 	@echo "Starting backend (8000) and frontend (8501) ..."
 	@($(PY) -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 & \
 	  $(PY) -m streamlit run frontend/streamlit_app.py --server.port 8501 & \
+	  wait)
+
+dev-viewer:
+	@echo "Starting backend (8000) + HWP viewer (5173) ..."
+	@($(PY) -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000 & \
+	  cd viewer && npm run dev & \
 	  wait)
 
 test:

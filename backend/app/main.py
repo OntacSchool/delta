@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api import routes_dashboard, routes_logs, routes_policy, routes_route, routes_samples
+from .api import routes_dashboard, routes_document, routes_logs, routes_policy, routes_route, routes_samples
 from .core.logging import configure_logging, get_logger
 from .storage.seed import seed_all
 
@@ -45,3 +45,4 @@ app.include_router(routes_samples.router)
 app.include_router(routes_logs.router)
 app.include_router(routes_dashboard.router)
 app.include_router(routes_policy.router)
+app.include_router(routes_document.router)
